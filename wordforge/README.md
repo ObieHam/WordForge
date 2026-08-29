@@ -40,10 +40,11 @@ via AnkiConnect.
   `lib/storage.ts`). No accounts, no database.
 - **Anki integration**: `lib/anki.ts` calls
   [AnkiConnect](https://foosoft.net/projects/anki-connect/) directly from
-  the browser at `http://127.0.0.1:8765` (configurable in Settings). This
-  only works if Anki is open on the same machine as the browser — that's
-  inherent to how AnkiConnect works, not something a hosted backend can
-  change.
+  the browser at `http://127.0.0.1:5050` by default (configurable in
+  Settings — AnkiConnect itself defaults to port `8765` unless you change
+  `webBindPort` in its config to match). This only works if Anki is open on
+  the same machine as the browser — that's inherent to how AnkiConnect
+  works, not something a hosted backend can change.
 
 ## Running locally
 
@@ -67,16 +68,21 @@ no environment variables or extra config needed.
 1. Install the [AnkiConnect](https://ankiweb.net/shared/info/2055492159)
    add-on in Anki (Tools → Add-ons → Get Add-ons, code `2055492159`), then
    restart Anki.
-2. Open Tools → Add-ons → AnkiConnect → Config, and add your app's URL to
-   `webCorsOriginList`, e.g.:
+2. Open Tools → Add-ons → AnkiConnect → Config, and set the port this app
+   expects plus your app's URL for CORS, e.g.:
    ```json
    {
+     "webBindPort": 5050,
      "webCorsOriginList": [
        "https://your-app.vercel.app",
        "http://localhost:3000"
      ]
    }
    ```
+   Restart Anki after changing this. (If you'd rather keep AnkiConnect's
+   factory-default port, leave `webBindPort` out and just change the
+   AnkiConnect URL field in the app's Settings panel to
+   `http://127.0.0.1:8765` instead.)
 3. Make sure you have a note type that supports Cloze deletion (Anki ships
    with one called "Cloze" by default — that's what the app assumes unless
    you change it in Settings → Advanced).
